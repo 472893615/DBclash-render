@@ -1,0 +1,27 @@
+# 基础配置
+port: 7890          # HTTP代理端口
+socks-port: 7891    # SOCKS5代理端口
+allow-lan: true     # 允许局域网访问
+mode: rule          # 规则模式
+log-level: info     # 日志级别
+
+# 控制面板配置（用于管理/查看节点）
+external-controller: 0.0.0.0:9090
+secret: "your_custom_password"  # 【必须修改】控制面板密码，建议用复杂字符串
+
+# 节点配置（示例：替换为你自己的节点，若仅测试可先保留）
+proxies:
+  - name: "Render-Clash"
+    type: vmess
+    server: 127.0.0.1  # 部署后替换为Render分配的域名
+    port: 443
+    uuid: "your-vmess-uuid"  # 【替换】你的VMESS UUID
+    alterId: 64
+    cipher: auto
+    tls: true
+    servername: "your-render-domain.onrender.com"  # 部署后替换为Render域名
+    skip-cert-verify: true
+
+# 规则配置（通用规则，可直接使用）
+rules:
+  - MATCH,DIRECT
